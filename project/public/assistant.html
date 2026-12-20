@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistant — AI Resume Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=9">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">AI RESUME ANALYZER</a>
+    <nav class="topnav">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/assistant.html">Assistant</a>
+      <a href="/checker.html">CV Check</a>
+      <a href="/extension.html">Extension</a>
+      <a href="/login.html">Login</a>
+    </nav>
+  </div>
+</header>
+<main class="chatgpt-main">
+  <div class="chatgpt-wrap">
+    <div class="lang-toggle" role="group" aria-label="Assistant language">
+      <button type="button" id="langEn" class="active">EN</button>
+      <button type="button" id="langUr">Roman Urdu</button>
+    </div>
+    <div id="welcome" class="chat-welcome">
+      <h1>How can I help with your CV?</h1>
+      <p>Upload your CV and ask anything about it — score, skills, weak lines, jobs or interview prep. I only answer CV-related questions.</p>
+      <div class="quick">
+        <button type="button">How can I improve my CV?</button>
+        <button type="button">What is ATS?</button>
+        <button type="button">What should a student CV contain?</button>
+        <button type="button">How do I prepare for an interview?</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatBox"></div>
+    <div id="cvChip" class="cv-chip" hidden></div>
+    <form class="chatgpt-input" id="chatForm">
+      <label class="upload-btn" title="Upload your CV (PDF/DOCX)">
+        <input type="file" id="cvFile" accept=".pdf,.docx,.txt" hidden>
+        <span>+</span>
+      </label>
+      <input id="chatInput" type="text" placeholder="Ask about your CV…" autocomplete="off">
+      <button class="send-btn" type="submit" id="sendBtn" title="Send">↑</button>
+    </form>
+    <p class="chat-note">Assistant only answers questions related to your CV, jobs and interviews.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <p class="footer-brand">AI RESUME ANALYZER</p>
+      <p>AI Resume Analyzer and Smart Job Recommendation System — helping students and fresh graduates build stronger CVs and find the right jobs.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title">Quick Links</p>
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/assistant.html">Assistant</a>
+      <a href="/checker.html">CV Check</a>
+      <a href="/extension.html">Extension</a>
+      <a href="/login.html">Login</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title">Project</p>
+      <p>Muhammad Waleed (S23BINFT1M01100)<br>
+      Department of Information Technology<br>
+      The Islamia University of Bahawalpur<br>
+      Supervisor: Prof. Dr. Dost Muhammad Khan</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AI Resume Analyzer. Final Year Project.</div>
+</footer>
+<script src="/assistant.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>

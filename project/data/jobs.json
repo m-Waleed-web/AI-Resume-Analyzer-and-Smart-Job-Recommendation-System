@@ -1,0 +1,173 @@
+[
+  {
+    "company": "TechNova",
+    "description": "Build responsive web pages with HTML, CSS, JavaScript and React. Work with REST APIs and Git.",
+    "id": "job1",
+    "location": "Remote",
+    "skills": [
+      "JavaScript",
+      "HTML/CSS",
+      "React",
+      "Git/GitHub",
+      "REST APIs"
+    ],
+    "title": "Frontend Developer Intern",
+    "type": "Internship"
+  },
+  {
+    "company": "SoftSystems",
+    "description": "Build web apps with Node.js backend, SQL database and REST APIs.",
+    "id": "job2",
+    "location": "Lahore",
+    "skills": [
+      "JavaScript",
+      "Node.js",
+      "SQL",
+      "REST APIs",
+      "Git/GitHub"
+    ],
+    "title": "Full-Stack Developer (Junior)",
+    "type": "Full-time"
+  },
+  {
+    "company": "DataWorks",
+    "description": "Python backend APIs, SQL databases and Docker deployment.",
+    "id": "job3",
+    "location": "Karachi",
+    "skills": [
+      "Python",
+      "SQL",
+      "REST APIs",
+      "Docker"
+    ],
+    "title": "Backend Developer Intern",
+    "type": "Internship"
+  },
+  {
+    "company": "InsightLab",
+    "description": "Analyze data with Python, Excel and SQL. Make reports and charts.",
+    "id": "job4",
+    "location": "Islamabad",
+    "skills": [
+      "Python",
+      "Data Analysis",
+      "Statistics",
+      "Excel",
+      "SQL"
+    ],
+    "title": "Data Analyst (Junior)",
+    "type": "Full-time"
+  },
+  {
+    "company": "AILabs",
+    "description": "Train ML models, clean data and test accuracy with Python.",
+    "id": "job5",
+    "location": "Remote",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "Statistics",
+      "Data Analysis"
+    ],
+    "title": "Machine Learning Intern",
+    "type": "Internship"
+  },
+  {
+    "company": "BankSoft",
+    "description": "Java applications with OOP design, SQL and unit testing.",
+    "id": "job6",
+    "location": "Lahore",
+    "skills": [
+      "Java",
+      "OOP",
+      "SQL",
+      "Testing"
+    ],
+    "title": "Java Developer (Junior)",
+    "type": "Full-time"
+  },
+  {
+    "company": "AppStudio",
+    "description": "Build mobile apps, connect REST APIs, design simple screens.",
+    "id": "job7",
+    "location": "Remote",
+    "skills": [
+      "Mobile Development",
+      "JavaScript",
+      "REST APIs",
+      "UI/UX"
+    ],
+    "title": "Mobile App Developer Intern",
+    "type": "Internship"
+  },
+  {
+    "company": "DesignHub",
+    "description": "Design web screens in Figma, make prototypes, work with developers.",
+    "id": "job8",
+    "location": "Karachi",
+    "skills": [
+      "UI/UX",
+      "HTML/CSS",
+      "Communication"
+    ],
+    "title": "UI/UX Designer (Junior)",
+    "type": "Full-time"
+  },
+  {
+    "company": "QualitySoft",
+    "description": "Test software, write test cases, report bugs, work in Agile team.",
+    "id": "job9",
+    "location": "Islamabad",
+    "skills": [
+      "Testing",
+      "Problem Solving",
+      "Communication",
+      "Agile/Scrum"
+    ],
+    "title": "QA / Software Tester",
+    "type": "Full-time"
+  },
+  {
+    "company": "CloudNine",
+    "description": "Deploy apps on cloud, Docker containers, CI/CD pipelines, Linux.",
+    "id": "job10",
+    "location": "Remote",
+    "skills": [
+      "Cloud",
+      "Docker",
+      "CI/CD",
+      "Operating Systems",
+      "Networking"
+    ],
+    "title": "Cloud / DevOps Intern",
+    "type": "Internship"
+  },
+  {
+    "company": "SecureNet",
+    "description": "Security testing, network monitoring, Linux and Python scripts.",
+    "id": "job11",
+    "location": "Lahore",
+    "skills": [
+      "Cybersecurity",
+      "Networking",
+      "Operating Systems",
+      "Python"
+    ],
+    "title": "Cybersecurity Intern",
+    "type": "Internship"
+  },
+  {
+    "company": "WebCraft",
+    "description": "Build and maintain websites with HTML, CSS, JavaScript and MySQL.",
+    "id": "job12",
+    "location": "Bahawalpur",
+    "skills": [
+      "HTML/CSS",
+      "JavaScript",
+      "SQL",
+      "Communication"
+    ],
+    "title": "WordPress / Web Developer",
+    "type": "Full-time"
+  }
+]

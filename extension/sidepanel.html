@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Resume Analyzer</title>
+<style>
+  body { font-family: Roboto, Arial, sans-serif; background: #070a16; color: #e8ecf6; margin: 0; padding: 18px; }
+  h1 { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+  p { color: #9aa3b5; line-height: 1.6; font-size: 14px; }
+  label { display: block; margin: 16px 0 6px; font-size: 14px; color: #c6ccdb; }
+  textarea, input { width: 100%; box-sizing: border-box; background: #0b0e17; border: 1px solid #2a3249;
+    border-radius: 12px; color: #e8ecf6; padding: 10px 12px; font-size: 14px; }
+  textarea { min-height: 130px; resize: vertical; }
+  button { width: 100%; margin-top: 14px; background: #15171c; color: #fff; border: 1px solid #3a3f4d;
+    border-radius: 999px; padding: 12px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #fff; color: #000; }
+  .job { background: #12141b; border: 1px solid #232838; border-radius: 14px; padding: 14px; margin-top: 12px; }
+  .job b { font-weight: 500; }
+  .score { float: right; color: #aebfff; }
+  .meta { color: #9aa3b5; font-size: 13px; margin-top: 4px; line-height: 1.6; }
+  #status { margin-top: 12px; font-size: 14px; color: #aebfff; }
+</style>
+</head>
+<body>
+  <h1>AI Resume Analyzer</h1>
+  <p>Upload your CV once, then open any job website and click Analyze. I will read the jobs on your screen and suggest the best job for you.</p>
+
+  <label>Upload Your CV</label>
+  <div id="drop" style="border:1.5px dashed #3a435f;border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer;background:#0b0e17">
+    <div style="font-size:26px">📄</div>
+    <div id="dropText" style="margin-top:6px;font-size:14px;color:#c6ccdb">Click to upload your CV<br><span style="color:#9aa3b5;font-size:12px">PDF, DOCX or TXT</span></div>
+  </div>
+  <input id="cvFile" type="file" accept=".pdf,.docx,.txt" hidden>
+  <textarea id="cv" hidden></textarea>
+
+  <button id="analyze" type="button">Analyze This Screen — Best Job For Me</button>
+  <button id="recommend" type="button">Best Jobs For My CV</button>
+  <div id="status"></div>
+  <div id="results"></div>
+
+<script src="engine.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

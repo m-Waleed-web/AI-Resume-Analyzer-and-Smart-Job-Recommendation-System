@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Check — AI Resume Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=9">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">AI RESUME ANALYZER</a>
+    <nav class="topnav">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/assistant.html">Assistant</a>
+      <a href="/checker.html">CV Check</a>
+      <a href="/extension.html">Extension</a>
+      <a href="/login.html">Login</a>
+    </nav>
+  </div>
+</header>
+<main class="page assistant-page">
+    <section id="workspace" class="workspace">
+      <div class="ws-head">
+        <div class="ws-title-row">
+          <div>
+            <h2 class="sec-title">Check Your CV</h2>
+            <p class="sec-sub">
+              Step 1: Upload your CV. Step 2: Paste the job description. Step 3: Press "Run Live Analysis" and apply the fixes.
+            </p>
+          </div>
+        </div>
+
+        <div class="ws-toolbar">
+
+          <div class="engine-meta" id="engineMeta">Checking engine status…</div>
+        </div>
+      </div>
+
+      <!-- Dropzone -->
+      <div class="upload-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload CV file (PDF, DOCX, or TXT)">
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden>
+        <div class="uz-text">
+          <strong>Drop your CV here — PDF, DOCX, or TXT (max 8 MB)</strong>
+          <span>Deep-parsed into structured JSON blocks with immediate legacy ATS simulation.</span>
+          <span id="uploadStatus" class="uz-status"></span>
+        </div>
+        <div class="uz-actions">
+          <button class="btn-cta" id="pickBtn" type="button">Select File</button>
+        </div>
+      </div>
+
+      <!-- Split Panes -->
+      <div class="split" id="split">
+        <!-- LEFT PANE: Interactive CV Section Editor -->
+        <section class="pane pane-left" aria-label="Interactive CV section editor">
+          <header class="pane-head">
+            <div class="pane-head-row">
+              <h3>CV Section Editor <span id="cvFileName" class="file-label"></span></h3>
+              <div class="pane-tools">
+                <button class="btn-mini" id="addBlockBtn" type="button">+ Section</button>
+                <button class="btn-mini" id="downloadTxtBtn" type="button">Download TXT</button>
+                <button class="btn-mini btn-mini-accent" id="printBtn" type="button">Export ATS PDF</button>
+              </div>
+            </div>
+          </header>
+
+          <div class="cv-editor" id="cvEditor">
+            <div class="empty-state">
+              <p><strong>No CV loaded yet</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANE: JD Analyzer, Live Score, Tabs -->
+        <section class="pane pane-right" aria-label="Job description analyzer and live suggestions">
+          <header class="pane-head">
+            <h3>Target Job &amp; Live Intelligence</h3>
+            <p class="jd-hint">Paste the target job description (requirements, stack, and responsibilities) then run the live analysis stream.</p>
+            <textarea id="jdInput" placeholder="Paste target job description here (e.g. Junior Backend / Full-Stack Engineer requirements)…"></textarea>
+            <div class="analyze-row">
+              <button class="btn-cta" id="analyzeBtn" type="button">Run Live Analysis</button>
+              <div class="progress-wrap" aria-live="polite">
+                <div class="progress-bar" id="progressBar"></div>
+                <span id="progressStage">Ready</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="tabs" id="tabs" role="tablist">
+            <button class="tab active" data-tab="score" role="tab" aria-selected="true">Score &amp; Semantics</button>
+            <button class="tab" data-tab="suggestions" role="tab" aria-selected="false">Suggestions <em id="suggCount"></em></button>
+            <button class="tab" data-tab="ats" role="tab" aria-selected="false">ATS &amp; 6s Heatmap</button>
+            <button class="tab" data-tab="roadmap" role="tab" aria-selected="false">Gap Roadmap</button>
+            <button class="tab" data-tab="interview" role="tab" aria-selected="false">Interview Questions</button>
+          </div>
+
+          <div class="tab-panels" id="tabPanels">
+            <!-- TAB 1: Score & Semantic Transfer Map -->
+            <div class="tab-panel active" data-panel="score">
+              <div class="score-top">
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 200 120" class="gauge" aria-hidden="true">
+                    <path class="gauge-track" d="M16 112 A84 84 0 0 1 184 112" />
+                    <path class="gauge-fill" id="gaugeFill" d="M16 112 A84 84 0 0 1 184 112" />
+                  </svg>
+                  <div class="gauge-num"><b id="scoreNum" class="mono-num">0</b><span>/100</span></div>
+                  <p class="gauge-label" id="scoreLabel">Awaiting Analysis</p>
+                </div>
+                <div class="breakdown" id="scoreBreakdown">
+                  <p class="empty-state">Student-first rubric breakdown across Project Impact, Technical Depth, Coursework Fit, Leadership, and Scan Format will appear here.</p>
+                </div>
+              </div>
+
+              <div class="semantic-box" id="semanticBox">
+                <h4>Semantic &amp; Contextual Skill Mapping</h4>
+                <p class="panel-note">Transfers academic coursework and student projects to industry requirements beyond exact keyword counting.</p>
+                <div id="semanticList" class="semantic-list">
+                  <p class="empty-state">Run an analysis to view semantic skill bridges.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: Inline Diff Suggestions + Anti-Hallucination -->
+            <div class="tab-panel" data-panel="suggestions">
+              <div id="suggestionList" class="sugg-list">
+                <p class="empty-state">Run an analysis to receive inline diff suggestions (Accept, Reject, Tweak) and targeted anti-hallucination micro-questions.</p>
+              </div>
+            </div>
+
+            <!-- TAB 3: Dual-View ATS & 6-Second Recruiter Heatmap -->
+            <div class="tab-panel" data-panel="ats">
+              <p class="panel-note">Side-by-side simulation: how a legacy ATS linearizes your file vs. where a human recruiter's eye lands during a 6-second scan.</p>
+              <div class="dual-view">
+                <div class="dv-col">
+                  <h4>Legacy ATS Raw Extraction</h4>
+                  <pre id="atsRaw">Upload or load a CV to inspect raw ATS extraction.</pre>
+                  <h4 class="sub-h4">Parser Trap Diagnostics</h4>
+                  <ul id="atsTraps" class="trap-list"></ul>
+                </div>
+                <div class="dv-col">
+                  <h4>6-Second Recruiter Heatmap</h4>
+                  <div id="heatmapDual" class="heatmap-dual">
+                    <p class="empty-state">Run an analysis to generate the section-by-section human eye-scan attention heatmap.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+<!-- TAB 5: Role Readiness & 2-Week Gap Roadmap -->
+            <div class="tab-panel" data-panel="roadmap">
+              <div id="roadmapPanel">
+                <p class="empty-state">Run an analysis with a job description to generate a 2-week micro-project plan for missing hard skills.</p>
+              </div>
+            </div>
+
+            <!-- TAB 6: Interview Defense Generator -->
+            <div class="tab-panel" data-panel="interview">
+              <div id="interviewPanel">
+                <p class="empty-state">Flags the 3 weakest or most ambitious claims on your CV and drills tough technical and behavioral questions.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="curriculum" class="programs">
+      <div class="ws-head">
+        <h2 class="sec-title">Coursework Translator</h2>
+        <p class="sec-sub">Turn university syllabus modules into industry-ready resume bullets, or jump directly to the diagnostic tool you need.</p>
+      </div>
+
+      <div class="program-grid">
+        <article class="program-card">
+          <span class="p-num mono-num">01</span>
+          <h3>Close Skill Gaps</h3>
+          <p>Identify missing must-have requirements and follow a structured 14-day micro-project sprint before submitting applications.</p>
+          <ul>
+            <li>Role readiness percentage calculation</li>
+            <li>Missing hard vs nice-to-have separation</li>
+            <li>Shippable portfolio proof artifacts</li>
+          </ul>
+          <button class="btn-ghost" data-goto-tab="roadmap" type="button">Open Gap Roadmap</button>
+        </article>
+
+        <article class="program-card">
+          <span class="p-num mono-num">02</span>
+          <h3>Eliminate Parser Traps</h3>
+          <p>Inspect how legacy ATS software flattens columns, tables, and non-ASCII glyphs before exporting a clean single-column PDF.</p>
+          <ul>
+            <li>Raw text linearization preview</li>
+            <li>Column-collapse &amp; glyph warnings</li>
+            <li>One-click ATS-safe print stylesheet</li>
+          </ul>
+          <button class="btn-ghost" data-goto-tab="ats" type="button">Inspect ATS Check</button>
+        </article>
+
+        <article class="program-card">
+          <span class="p-num mono-num">03</span>
+          <h3>Defend Every Line</h3>
+          <p>Stress-test your three boldest or vaguest resume claims with technical, behavioral, and skeptical-interviewer questions.</p>
+          <ul>
+            <li>Automatic claim-ambition ranking</li>
+            <li>Architecture &amp; edge-case follow-ups</li>
+            <li>GitHub code-to-CV verification</li>
+          </ul>
+          <button class="btn-ghost" data-goto-tab="interview" type="button">Launch Interview Questions</button>
+        </article>
+      </div>
+
+      <div class="translator" id="translator">
+        <div class="translator-head">
+          <div>
+            <h3>Coursework-to-Skill Translator</h3>
+            <p>Enter your university subjects or modules (one per line or comma-separated) to convert academic theory into concrete resume bullets.</p>
+          </div>
+          <div class="translator-role">
+            <label for="cwRoleInput" class="sr-only">Target role (optional)</label>
+            <input type="text" id="cwRoleInput" placeholder="Optional target role (e.g. Data Analyst, Backend Intern)">
+          </div>
+        </div>
+        <textarea id="subjectInput" placeholder="Database Systems&#10;Data Structures &amp; Algorithms&#10;Operating Systems&#10;Machine Learning"></textarea>
+        <div class="translator-actions">
+          <button class="btn-cta" id="translateBtn" type="button">Translate to Resume Bullets</button>
+        </div>
+        <div id="courseworkOut" class="cw-out"></div>
+      </div>
+    </section>
+    
+    
+    <section id="jobs">
+      <h2 class="sec-title">Best Jobs For You</h2>
+      <p class="sec-sub">After uploading your CV, press this button. Jobs matching your skills will appear with a match score — the best job on top.</p>
+      <p style="margin-top:1.2rem"><button class="btn-cta" id="recommendBtn" type="button">Find Jobs For My Skills</button></p>
+      <div id="jobsOut" class="cw-out"></div>
+
+      <div class="simple-card" style="margin-top:2rem">
+        <h3>Turn On Job Alerts</h3>
+        <p>When a new job matching your skills arrives, you will get a notification. Upload your CV first, then enter your email and press the button.</p>
+        <div class="gh-row">
+          <input id="alertEmail" type="email" placeholder="Your email (name@gmail.com)">
+          <button class="btn-cta" id="alertBtn" type="button">Turn On Alerts</button>
+        </div>
+        <p id="alertMsg" style="margin-top:.8rem"></p>
+        <div id="notesOut"></div>
+      </div>
+    </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <p class="footer-brand">AI RESUME ANALYZER</p>
+      <p>AI Resume Analyzer and Smart Job Recommendation System — helping students and fresh graduates build stronger CVs and find the right jobs.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title">Quick Links</p>
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/assistant.html">Assistant</a>
+      <a href="/checker.html">CV Check</a>
+      <a href="/extension.html">Extension</a>
+      <a href="/login.html">Login</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-title">Project</p>
+      <p>Muhammad Waleed (S23BINFT1M01100)<br>
+      Department of Information Technology<br>
+      The Islamia University of Bahawalpur<br>
+      Supervisor: Prof. Dr. Dost Muhammad Khan</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 AI Resume Analyzer. Final Year Project.</div>
+</footer>
+<script type="module" src="/app.js"></script>
+<script src="/menu.js"></script>
+</body>
+</html>
